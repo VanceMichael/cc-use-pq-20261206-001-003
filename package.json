@@ -1,0 +1,14 @@
+{
+  "name":"hourly-export-desk",
+  "version":"1.0.0",
+  "type":"module",
+  "private":true,
+  "engines":{"node":">=22.16 <23"},
+  "scripts":{
+    "build":"node node_modules/typescript/bin/tsc -p tsconfig.json",
+    "test":"npm run build && node --disable-warning=ExperimentalWarning --test dist/tests/*.test.js",
+    "start":"node --disable-warning=ExperimentalWarning dist/src/server.js",
+    "acceptance":"npm run build && node --disable-warning=ExperimentalWarning dist/tests/acceptance.js"
+  },
+  "devDependencies":{"typescript":"5.8.3","@types/node":"22.15.30"}
+}
